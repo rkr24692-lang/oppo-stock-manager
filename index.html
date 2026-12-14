@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f5b"><meta name="description" content="OPPO mobile IMEI stock manager">
+<link rel="manifest" href="manifest.json"><title>OPPO STOCK MANAGER</title>
+<style>
+:root{--green:#087f5b;--dark:#07533e;--bg:#f3f7f5;--red:#c0392b;--line:#dce7e1}*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#18332a}header{background:linear-gradient(120deg,var(--dark),#12a477);color:white;padding:22px 16px 18px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;opacity:.9;font-size:13px}.wrap{max-width:1000px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:0 2px 8px #1231}.stat small{display:block;color:#61756c;font-size:12px}.stat b{font-size:23px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.tabs button{white-space:nowrap}.btn,button{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:white;font-weight:650;cursor:pointer}.btn.secondary,button.secondary{background:#e8f2ed;color:var(--dark)}button.danger{background:#b9382d}button:disabled{opacity:.45}.panel{margin-bottom:13px}.panel h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{font-size:13px;color:#52665d;display:block;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #cbd9d1;border-radius:8px;background:#fff;font:inherit;color:#17352a}input:focus,select:focus{outline:2px solid #8bcbb1;border-color:var(--green)}.field{min-width:0}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.muted{color:#667a70;font-size:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f6f2}.pill{display:inline-block;border-radius:20px;padding:3px 8px;background:#e5f5ec;color:#087047;font-size:11px}.pill.out{background:#fff0ee;color:#a83227}.search{margin-bottom:10px}.notice{background:#fff8df;border:1px solid #f0df9c;padding:10px;border-radius:9px;font-size:13px;margin-bottom:12px}.good{color:#087047}.bad{color:#b9382d}@media(max-width:600px){.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:19px}.grid{grid-template-columns:1fr}header{padding-top:18px}.wrap{padding:10px}}
+</style></head>
+<body>
+<header><h1>OPPO STOCK MANAGER</h1><p>IMEI ভিত্তিক মোবাইল স্টক ইন · স্টক আউট · রিপোর্ট</p></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><small>বর্তমান স্টক (পিস)</small><b id="totalStock">0</b></div><div class="stat"><small>মোট ইন</small><b id="totalIn">0</b></div><div class="stat"><small>মোট আউট</small><b id="totalOut">0</b></div></div>
+<div class="notice" id="cloudNotice">লোকাল ডাটাবেস প্রস্তুত হচ্ছে…</div>
+<nav class="tabs">
+<button data-tab="in">স্টক ইন</button><button class="secondary" data-tab="out">স্টক আউট</button><button class="secondary" data-tab="inventory">বর্তমান স্টক</button><button class="secondary" data-tab="history">লেনদেন</button><button class="secondary" data-tab="backup">ব্যাকআপ / সেটিংস</button>
+</nav>
+<section id="tab-in" class="panel">
+<h2>নতুন ফোন স্টকে যোগ করুন</h2>
+<form id="inForm" class="grid">
+<div class="field"><label>মডেল *</label><input name="model" placeholder="যেমন: OPPO Reno 14 Pro" required></div>
+<div class="field"><label>RAM / ROM</label><input name="variant" placeholder="12GB / 512GB"></div>
+<div class="field"><label>রং</label><input name="color" placeholder="Black"></div>
+<div class="field"><label>IMEI 1 *</label><input name="imei1" inputmode="numeric" maxlength="20" required></div>
+<div class="field"><label>IMEI 2</label><input name="imei2" inputmode="numeric" maxlength="20"></div>
+<div class="field"><label>ক্রয়মূল্য (৳) *</label><input name="purchase" type="number" min="0" step="0.01" required></div>
+<div class="field"><label>বিক্রয়মূল্য (৳)</label><input name="selling" type="number" min="0" step="0.01"></div>
+<div class="field"><label>সাপ্লায়ার / উৎস</label><input name="supplier" placeholder="ঐচ্ছিক"></div>
+<div class="field"><label>স্টকে আসার তারিখ *</label><input name="date" type="date" required></div>
+<div class="field full"><label>নোট</label><input name="note" placeholder="ঐচ্ছিক"></div>
+<div class="full actions"><button type="submit">স্টকে যোগ করুন</button><button type="reset" class="secondary">ফর্ম পরিষ্কার</button></div>
+</form></section>
+<section id="tab-out" class="panel hidden"><h2>ফোন বিক্রি / স্টক আউট</h2>
+<form id="outForm" class="grid">
+<div class="field full"><label>IMEI 1 নির্বাচন / লিখুন *</label><input name="imei1" list="imeiOptions" required placeholder="IMEI লিখুন"><datalist id="imeiOptions"></datalist></div>
+<div class="field"><label>বিক্রয়মূল্য (৳) *</label><input name="price" type="number" min="0" step="0.01" required></div>
+<div class="field"><label>ক্রেতার নাম</label><input name="customer" placeholder="ঐচ্ছিক"></div>
+<div class="field"><label>মোবাইল নম্বর</label><input name="phone" inputmode="tel"></div>
+<div class="field"><label>বিক্রির তারিখ *</label><input name="date" type="date" required></div>
+<div class="field full"><label>নোট</label><input name="note"></div>
+<div class="full actions"><button type="submit">স্টক আউট নিশ্চিত করুন</button></div>
+</form></section>
+<section id="tab-inventory" class="panel hidden"><h2>বর্তমান স্টক</h2><input id="inventorySearch" class="search" placeholder="মডেল / IMEI / রং দিয়ে খুঁজুন"><div class="tablewrap"><table><thead><tr><th>মডেল / ভ্যারিয়েন্ট</th><th>IMEI 1 / 2</th><th>রং</th><th>ক্রয়</th><th>বিক্রয়</th><th>তারিখ</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></section>
+<section id="tab-history" class="panel hidden"><h2>স্টক ইন / আউট ইতিহাস</h2><input id="historySearch" class="search" placeholder="IMEI / মডেল / ক্রেতা দিয়ে খুঁজুন"><div class="tablewrap"><table><thead><tr><th>ধরন</th><th>তারিখ</th><th>মডেল</th><th>IMEI</th><th>টাকা</th><th>বিস্তারিত</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<section id="tab-backup" class="panel hidden"><h2>ডাটা ব্যাকআপ ও ক্লাউড সেটআপ</h2><p class="muted">আপনার ডাটা প্রথমে এই ডিভাইসের IndexedDB-তে সংরক্ষিত হয়। JSON ব্যাকআপ নিয়মিত ডাউনলোড করে রাখুন। ক্লাউড সিঙ্ক চালু করতে Firebase প্রকল্পের কনফিগ প্রয়োজন।</p>
+<div class="actions"><button id="exportBtn">JSON ব্যাকআপ ডাউনলোড</button><button class="secondary" id="csvBtn">স্টক CSV ডাউনলোড</button><label class="btn secondary" for="importFile">ব্যাকআপ ইমপোর্ট</label><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h2>Firebase ক্লাউড সিঙ্ক (ঐচ্ছিক)</h2><div class="notice">একই দোকানের একাধিক ফোনে ডাটা মিলিয়ে রাখতে Firebase Authentication ও Firestore rules নিরাপদভাবে সেট করতে হবে। নিচের কনফিগ বসানোর আগে README পড়ুন।</div>
+<form id="cloudForm" class="grid"><div class="field full"><label>Firebase Web Config JSON</label><textarea name="config" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea></div><div class="field"><label>দোকানের Sync ID</label><input name="storeId" placeholder="যেমন: toufiq-companyganj"></div><div class="field"><label>ইমেইল</label><input name="email" type="email"></div><div class="field"><label>পাসওয়ার্ড</label><input name="password" type="password"></div><div class="full actions"><button type="submit">ক্লাউড সংযোগ / সাইন ইন</button><button type="button" id="syncBtn" class="secondary">এখন সিঙ্ক করুন</button><button type="button" id="signOutBtn" class="secondary">সাইন আউট</button></div></form><p id="cloudStatus" class="muted"></p>
+</section>
+<p class="muted">ডাটা এই ব্রাউজার/ডিভাইসে থাকে। ব্রাউজারের ডাটা মুছে গেলে ব্যাকআপ ছাড়া লোকাল ডাটা হারাতে পারে।</p>
+</main>
+<script type="module" src="app.js"></script></body></html>
